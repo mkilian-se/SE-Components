@@ -11,7 +11,7 @@ Every component is a self-contained SFDX project that can be deployed on its own
 | [Investor Relationship Map](components/investor-relationship-map) | Relationship map on Account/Contact: customer decision makers and team, advisers, introducer, last contact, activity history, owner conflict hint | Sales Cloud | lightning__RecordPage:Account, lightning__RecordPage:Contact | 1.0.0 |
 <!-- CATALOG:END -->
 
-Machine-readable index: [`catalog.json`](catalog.json). Rules for adding components: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Machine-readable index: [`catalog.json`](catalog.json). Reuse check: `python3 scripts/find_similar.py "<what you want to build>" --objects Account,Contact`. Rules for adding components: [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Install a component
 

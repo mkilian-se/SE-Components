@@ -30,6 +30,6 @@ Optional: `industry`, `apex`, `customMetadata`, `prerequisites`, `language`, `ap
 ```bash
 python3 scripts/build_catalog.py
 git add -A && git commit -m "Add <name> vX.Y.Z"
-git pull --rebase && python3 scripts/build_catalog.py && git commit -am "Rebuild catalog" --allow-empty -q; git push
+git pull --rebase && python3 scripts/build_catalog.py && (git diff --quiet || git commit -qam "Rebuild catalog") && git push
 ```
 Updates to an existing component: bump `version`, update `updated`, commit `Update <name> vX.Y.Z`.
