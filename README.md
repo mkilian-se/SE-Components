@@ -6,7 +6,9 @@ Every component is a self-contained SFDX project that can be deployed on its own
 ## Catalog
 
 <!-- CATALOG:START -->
-_No components yet._
+| Component | Summary | Clouds | Placement | Version |
+|---|---|---|---|---|
+| [Investor Relationship Map](components/investor-relationship-map) | Relationship map on Account/Contact: customer decision makers and team, advisers, introducer, last contact, activity history, owner conflict hint | Sales Cloud | lightning__RecordPage:Account, lightning__RecordPage:Contact | 1.0.0 |
 <!-- CATALOG:END -->
 
 Machine-readable index: [`catalog.json`](catalog.json). Rules for adding components: [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>InvestorRelationshipController</members>
+        <members>InvestorRelationshipControllerTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>Fund__c.Fund_Compact</members>
+        <name>CompactLayout</name>
+    </types>
+    <types>
+        <members>Contact.Contact_Category__c</members>
+        <members>Contact.Events_Only__c</members>
+        <members>Opportunity.Fund__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
+        <members>Fund__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>investorActivityModal</members>
+        <members>investorRelationshipMap</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>Investor_Relationship_Map</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>62.0</version>
+</Package>

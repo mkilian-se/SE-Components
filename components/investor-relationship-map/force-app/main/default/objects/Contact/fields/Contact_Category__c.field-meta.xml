@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Contact_Category__c</fullName>
+    <label>Kontaktkategorie</label>
+    <type>Picklist</type>
+    <inlineHelpText>Investor, Prospect, Rechtsberater, Dienstleister oder Empfehlungsgeber</inlineHelpText>
+    <valueSet><restricted>true</restricted><valueSetDefinition><sorted>false</sorted>
+        <value><fullName>Investor</fullName><default>false</default><label>Investor</label></value>
+        <value><fullName>Prospect</fullName><default>false</default><label>Prospect</label></value>
+        <value><fullName>Rechtsberater</fullName><default>false</default><label>Rechtsberater</label></value>
+        <value><fullName>Investment Consultant</fullName><default>false</default><label>Investment Consultant</label></value>
+        <value><fullName>Dienstleister</fullName><default>false</default><label>Dienstleister</label></value>
+        <value><fullName>Empfehlungsgeber</fullName><default>false</default><label>Vermittler / Empfehlungsgeber</label></value>
+    </valueSetDefinition></valueSet>
+</CustomField>

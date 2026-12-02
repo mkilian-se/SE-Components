@@ -1,0 +1,20 @@
+{
+  "name": "investor-relationship-map",
+  "label": "Investor Relationship Map",
+  "summary": "Relationship map on Account/Contact: customer decision makers and team, advisers, introducer, last contact, activity history, owner conflict hint",
+  "industry": ["financial-services", "private-markets", "wealth-management"],
+  "clouds": ["Sales Cloud"],
+  "targets": ["lightning__RecordPage:Account", "lightning__RecordPage:Contact"],
+  "objects": ["Account", "Contact", "AccountContactRelation", "Task", "Event", "Opportunity", "Fund__c"],
+  "lwc": ["investorRelationshipMap", "investorActivityModal"],
+  "apex": ["InvestorRelationshipController", "InvestorRelationshipControllerTest"],
+  "customMetadata": ["Fund__c", "Opportunity.Fund__c", "Contact.Contact_Category__c", "Contact.Events_Only__c", "PermissionSet:Investor_Relationship_Map"],
+  "prerequisites": ["Contacts to Multiple Accounts enabled", "AccountContactRelation Roles picklist values (see README)"],
+  "keywords": ["relationship map", "org chart", "stakeholder map", "buying center", "decision maker", "last contact", "activity timeline", "investor relations", "advisers", "introducer", "account contact relation"],
+  "language": "de",
+  "apiVersion": "62.0",
+  "coverage": 99,
+  "origin": "SE demo build, Dec 2026",
+  "version": "1.0.0",
+  "updated": "2026-12-02"
+}

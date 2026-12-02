@@ -1,0 +1,172 @@
+<template>
+    <lightning-card title="Investor Relationship Map" icon-name="standard:relationship">
+        <template lwc:if={statusLabel}>
+            <lightning-badge slot="actions" label={statusLabel} icon-name={statusIcon} class={statusClass}></lightning-badge>
+        </template>
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative slds-p-around_large"><lightning-spinner size="small" alternative-text="Lädt"></lightning-spinner></div>
+        </template>
+        <template lwc:if={error}>
+            <div class="slds-p-horizontal_medium slds-text-color_error">{errorMessage}</div>
+        </template>
+
+        <!-- ===== Investor (Account) ===== -->
+        <template lwc:if={isAccount}>
+            <div class="slds-grid slds-wrap slds-p-horizontal_x-small">
+                <template for:each={lanes} for:item="lane">
+                    <div key={lane.key} class={lane.colClass}>
+                        <div class="slds-media slds-media_center slds-p-bottom_x-small lane-head">
+                            <div class="slds-media__figure"><lightning-icon icon-name={lane.icon} size="small"></lightning-icon></div>
+                            <div class="slds-media__body"><h3 class="slds-text-heading_small">{lane.title}</h3></div>
+                            <div class="slds-no-flex"><lightning-badge label={lane.count}></lightning-badge></div>
+                        </div>
+                        <template lwc:if={lane.isEmpty}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-p-vertical_small">Keine Einträge</p>
+                        </template>
+                        <template for:each={lane.groups} for:item="g">
+                            <div key={g.key}>
+                                <template lwc:if={g.hasLabel}>
+                                    <p class="slds-text-title_caps slds-m-top_small slds-m-bottom_x-small">{g.label}</p>
+                                </template>
+                                <template for:each={g.people} for:item="p">
+                                    <article key={p.key} class="slds-box slds-box_x-small slds-m-bottom_x-small tile">
+                                        <div class="slds-media">
+                                            <div class="slds-media__figure">
+                                                <lightning-avatar variant="circle" size="medium" initials={p.initials} fallback-icon-name="standard:contact" alternative-text={p.name}></lightning-avatar>
+                                            </div>
+                                            <div class="slds-media__body">
+                                                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-start">
+                                                    <div class="slds-truncate">
+                                                        <a href="#" data-id={p.contactId} onclick={openRecord} class="person-name">{p.name}</a>
+                                                        <template lwc:if={p.isDecisionMaker}>
+                                                            <lightning-icon icon-name="utility:favorite" size="xx-small" variant="warning" class="slds-m-left_xx-small" alternative-text="Entscheider" title="Entscheider"></lightning-icon>
+                                                        </template>
+                                                    </div>
+                                                    <lightning-button-menu alternative-text="Aktionen" icon-size="x-small" menu-alignment="right"
+                                                        data-contact={p.contactId} data-relation={p.relationId} onselect={handleAction}>
+                                                        <lightning-menu-item value="email" label="E-Mail senden" prefix-icon-name="utility:email"></lightning-menu-item>
+                                                        <lightning-menu-item value="event" label="Termin planen" prefix-icon-name="utility:event"></lightning-menu-item>
+                                                        <lightning-menu-item value="followup" label="Wiedervorlage" prefix-icon-name="utility:task"></lightning-menu-item>
+                                                        <lightning-menu-divider></lightning-menu-divider>
+                                                        <lightning-menu-item value="dm" label={p.dmLabel} prefix-icon-name="utility:favorite"></lightning-menu-item>
+                                                        <lightning-menu-item value="open" label="Kontakt öffnen" prefix-icon-name="utility:contact"></lightning-menu-item>
+                                                    </lightning-button-menu>
+                                                </div>
+                                                <p class="slds-text-body_small slds-text-color_weak slds-truncate" title={p.subtitle}>{p.subtitle}</p>
+                                                <div class="badges">
+                                                    <template for:each={p.roleBadges} for:item="r">
+                                                        <lightning-badge key={r.key} label={r.label}></lightning-badge>
+                                                    </template>
+                                                </div>
+
+                                                <!-- Letzter Kontakt: Hover = letzte Aktivitäten, Klick = alle -->
+                                                <div class="hover-wrap" data-key={p.actKey} onmouseenter={openPop} onmouseleave={closePop}>
+                                                    <button class="slds-button meta-link" data-contact={p.contactId} onclick={openHistory} disabled={p.noActs}>
+                                                        <lightning-icon icon-name="utility:clock" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                                                        <span>{p.lastLine}</span>
+                                                        <template lwc:if={p.stale}>
+                                                            <lightning-icon icon-name="utility:warning" size="xx-small" variant="warning" class="slds-m-left_xx-small" alternative-text="Länger als 90 Tage kein Kontakt"></lightning-icon>
+                                                        </template>
+                                                    </button>
+                                                    <template lwc:if={p.showActs}>
+                                                        <section class="slds-popover slds-nubbin_top-left pop" role="dialog">
+                                                            <header class="slds-popover__header"><h4 class="slds-text-title_bold">Letzte Aktivitäten</h4></header>
+                                                            <div class="slds-popover__body">
+                                                                <ul>
+                                                                    <template for:each={p.actsTop} for:item="a">
+                                                                        <li key={a.key} class="slds-media slds-m-bottom_x-small">
+                                                                            <div class="slds-media__figure"><lightning-icon icon-name={a.icon} size="xx-small"></lightning-icon></div>
+                                                                            <div class="slds-media__body">
+                                                                                <p class="slds-truncate" title={a.subject}>{a.subject}</p>
+                                                                                <p class="slds-text-body_small slds-text-color_weak">{a.dateLabel} · {a.ownerName}</p>
+                                                                            </div>
+                                                                        </li>
+                                                                    </template>
+                                                                </ul>
+                                                            </div>
+                                                            <footer class="slds-popover__footer">
+                                                                <button class="slds-button" data-contact={p.contactId} onclick={openHistory}>{p.showAllLabel}</button>
+                                                            </footer>
+                                                        </section>
+                                                    </template>
+                                                </div>
+
+                                                <template lwc:if={p.since}><p class="slds-text-body_small slds-text-color_weak">{p.since}</p></template>
+
+                                                <!-- Weitere Mandanten / Verbindungen -->
+                                                <template lwc:if={p.othersLabel}>
+                                                    <div class="hover-wrap" data-key={p.othKey} onmouseenter={openPop} onmouseleave={closePop}>
+                                                        <span class="slds-text-body_small meta-text">
+                                                            <lightning-icon icon-name="utility:company" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>{p.othersLabel}
+                                                        </span>
+                                                        <template lwc:if={p.showOthers}>
+                                                            <section class="slds-popover slds-nubbin_top-left pop" role="dialog">
+                                                                <div class="slds-popover__body">
+                                                                    <ul>
+                                                                        <template for:each={p.others} for:item="o">
+                                                                            <li key={o.key} class="slds-media slds-media_center slds-m-bottom_xx-small">
+                                                                                <div class="slds-media__figure"><lightning-icon icon-name="standard:account" size="x-small"></lightning-icon></div>
+                                                                                <div class="slds-media__body">
+                                                                                    <a href="#" data-id={o.id} onclick={openRecord}>{o.name}</a>
+                                                                                    <template lwc:if={o.role}><span class="slds-text-body_small slds-text-color_weak"> · {o.role}</span></template>
+                                                                                </div>
+                                                                            </li>
+                                                                        </template>
+                                                                    </ul>
+                                                                </div>
+                                                            </section>
+                                                        </template>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <div slot="footer" class="slds-text-body_small slds-text-color_weak legend">
+                <span><lightning-icon icon-name="utility:favorite" size="xx-small" variant="warning" class="slds-m-right_xx-small"></lightning-icon>Entscheider</span>
+                <span><lightning-icon icon-name="utility:warning" size="xx-small" variant="warning" class="slds-m-right_xx-small"></lightning-icon>Länger als 90 Tage kein Kontakt</span>
+                <span><lightning-icon icon-name="utility:clock" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>Mauszeiger: letzte Aktivitäten · Klick: alle</span>
+            </div>
+        </template>
+
+        <!-- ===== Contact ===== -->
+        <template lwc:if={isContact}>
+            <div class="slds-p-horizontal_medium">
+                <template lwc:if={colleagueHint}>
+                    <div class="slds-scoped-notification slds-scoped-notification_light slds-media slds-media_center slds-m-bottom_small" role="status">
+                        <div class="slds-media__figure"><lightning-icon icon-name="utility:info" size="x-small"></lightning-icon></div>
+                        <div class="slds-media__body"><p>{colleagueHint}</p></div>
+                    </div>
+                </template>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={links} for:item="l">
+                        <li key={l.key} class="slds-item">
+                            <div class="slds-media">
+                                <div class="slds-media__figure"><lightning-icon icon-name="standard:account" size="small"></lightning-icon></div>
+                                <div class="slds-media__body">
+                                    <a href="#" data-id={l.accountId} onclick={openRecord} class="person-name">{l.name}</a>
+                                    <p class="slds-text-body_small slds-text-color_weak">{l.subtitle}</p>
+                                    <div class="slds-m-top_xx-small">
+                                        <template for:each={l.roleBadges} for:item="r"><lightning-badge key={r.key} label={r.label} class="slds-m-right_xx-small"></lightning-badge></template>
+                                        <template for:each={l.fundBadges} for:item="f"><lightning-badge key={f.key} label={f.label} icon-name="utility:check" class="slds-theme_success slds-m-right_xx-small"></lightning-badge></template>
+                                        <template lwc:if={l.openDeal}><lightning-badge label={l.openDeal} class="slds-badge_inverse"></lightning-badge></template>
+                                    </div>
+                                    <template lwc:if={l.lastLine}>
+                                        <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small" title={l.lastTitle}>
+                                            <lightning-icon icon-name="utility:clock" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>{l.lastLine}
+                                        </p>
+                                    </template>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </template>
+    </lightning-card>
+</template>

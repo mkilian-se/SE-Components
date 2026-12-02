@@ -1,0 +1,13 @@
+.lane-head { border-bottom: 1px solid var(--slds-g-color-border-base-1, #e5e5e5); margin-bottom: 0.5rem; }
+.lane-divider { border-left: 1px solid var(--slds-g-color-border-base-1, #e5e5e5); }
+.tile { background: var(--slds-g-color-surface-container-1, #fff); }
+.person-name { font-weight: 700; }
+.badges { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.25rem 0; }
+.badges lightning-badge { margin: 0; }
+.hover-wrap { position: relative; display: block; }
+.meta-link { font-size: 0.75rem; font-weight: 400; color: var(--slds-g-color-on-surface-2, #444); line-height: 1.25rem; text-align: left; }
+.meta-link:hover span { text-decoration: underline; }
+.meta-text { display: inline-flex; align-items: center; color: var(--slds-g-color-on-surface-2, #444); cursor: default; line-height: 1.25rem; }
+.pop { position: absolute; top: calc(100% + 0.75rem); left: -0.5rem; z-index: 9000; width: 18rem; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; }
+@media (max-width: 63.9em) { .lane-divider { border-left: none; } }

@@ -28,8 +28,8 @@ Optional: `industry`, `apex`, `customMetadata`, `prerequisites`, `language`, `ap
 
 ## Publish
 ```bash
-git pull --rebase
 python3 scripts/build_catalog.py
-git add -A && git commit -m "Add <name> vX.Y.Z" && git push
+git add -A && git commit -m "Add <name> vX.Y.Z"
+git pull --rebase && python3 scripts/build_catalog.py && git commit -am "Rebuild catalog" --allow-empty -q; git push
 ```
 Updates to an existing component: bump `version`, update `updated`, commit `Update <name> vX.Y.Z`.
