@@ -1,2 +1,20 @@
 # SE-Components
-A quick repository for reusable SE demo components
+
+Reusable, sanitised Salesforce demo components (LWC + Apex + metadata) built by Solution Engineering.
+Every component is a self-contained SFDX project that can be deployed on its own.
+
+## Catalog
+
+<!-- CATALOG:START -->
+_No components yet._
+<!-- CATALOG:END -->
+
+Machine-readable index: [`catalog.json`](catalog.json). Rules for adding components: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Install a component
+
+```bash
+cd components/<name>
+sf project deploy start -x manifest/package.xml -o <org-alias> --test-level RunLocalTests
+```
+Then follow the component's README (permission set, post-install configuration, page placement).
