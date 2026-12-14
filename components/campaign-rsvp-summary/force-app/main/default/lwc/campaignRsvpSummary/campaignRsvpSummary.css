@@ -1,0 +1,12 @@
+.big { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.mid { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.stack { display: flex; height: 0.5rem; border-radius: 0.25rem; overflow: hidden; background: var(--slds-g-color-neutral-base-90, #e5e5e5); }
+.bar { display: block; height: 100%; }
+.bar_yes { background: var(--slds-g-color-success-base-50, #2e844a); }
+.bar_no { background: var(--slds-g-color-error-base-50, #ba0517); }
+.bar_open { background: var(--slds-g-color-warning-base-60, #dd7a01); }
+.bar_other { background: var(--slds-g-color-brand-base-50, #0176d3); }
+.bar_notsent { background: var(--slds-g-color-neutral-base-60, #939393); }
+.tile { background: var(--slds-g-color-surface-container-1, #fff); }
+.tile_link { cursor: pointer; }
+.tile_link:hover { background: var(--slds-g-color-surface-container-2, #f3f3f3); }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types><members>CampaignRsvpSummaryController</members><members>CampaignRsvpSummaryControllerTest</members><members>CampaignRsvpCounter</members><members>CampaignRsvpCounterTest</members><name>ApexClass</name></types>
+    <types><members>CampaignMemberRsvpCount</members><name>ApexTrigger</name></types>
+    <types><members>campaignRsvpSummary</members><name>LightningComponentBundle</name></types>
+    <types><members>Campaign.RSVP_Zusagen__c</members><members>Campaign.RSVP_Absagen__c</members><members>Campaign.RSVP_Offen__c</members><name>CustomField</name></types>
+    <types><members>Campaign_RSVP_Summary</members><name>PermissionSet</name></types>
+    <version>62.0</version>
+</Package>

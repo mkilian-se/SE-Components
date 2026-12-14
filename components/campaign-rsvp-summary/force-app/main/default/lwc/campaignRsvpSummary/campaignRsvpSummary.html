@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title="RSVP-Übersicht" icon-name="standard:campaign_members">
+        <lightning-button-icon slot="actions" icon-name="utility:refresh" alternative-text="Aktualisieren" title="Aktualisieren" onclick={refresh}></lightning-button-icon>
+        <template lwc:if={isLoading}><div class="slds-is-relative slds-p-around_large"><lightning-spinner size="small" alternative-text="Lädt"></lightning-spinner></div></template>
+        <template lwc:if={error}><p class="slds-p-horizontal_medium slds-text-color_error">RSVP-Übersicht konnte nicht geladen werden.</p></template>
+        <template lwc:if={data}>
+            <div class="slds-p-horizontal_medium">
+                <template lwc:if={showParentHint}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">Gesamtübersicht für <a onclick={openParent}>{data.campaignName}</a></p>
+                </template>
+                <div class="slds-grid slds-grid_vertical-align-end slds-m-bottom_small">
+                    <div>
+                        <p class="slds-text-title">Eingeladen gesamt</p>
+                        <p class="big">{invited}</p>
+                    </div>
+                    <div class="slds-col_bump-left slds-text-align_right">
+                        <p class="slds-text-title">Antwortquote</p>
+                        <p class="mid">{rate}</p>
+                        <p class="slds-text-body_small slds-text-color_weak">{rateLabel}</p>
+                    </div>
+                </div>
+                <div class="stack slds-m-bottom_medium" aria-hidden="true">
+                    <template for:each={segments} for:item="s"><span key={s.key} class={s.barClass} style={s.barStyle} title={s.label}></span></template>
+                </div>
+                <div class="slds-grid slds-wrap slds-gutters_x-small">
+                    <template for:each={tiles} for:item="t">
+                        <div key={t.key} class="slds-col slds-size_1-of-2 slds-large-size_1-of-3 slds-m-bottom_x-small">
+                            <div class={t.tileClass} data-id={t.sublistId} onclick={openSublist} title={t.linkTitle}>
+                                <div class="slds-grid slds-grid_vertical-align-center">
+                                    <lightning-icon icon-name={t.icon} size="x-small" variant={t.variant} class="slds-m-right_x-small"></lightning-icon>
+                                    <span class="slds-truncate">{t.label}</span>
+                                </div>
+                                <div class="slds-grid slds-grid_vertical-align-end slds-m-top_xx-small">
+                                    <span class="mid">{t.count}</span>
+                                    <span class="slds-text-body_small slds-text-color_weak slds-m-left_x-small slds-m-bottom_xx-small">{t.pct}</span>
+                                    <template lwc:if={t.hasLink}><lightning-icon icon-name="utility:chevronright" size="xx-small" class="slds-col_bump-left"></lightning-icon></template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+</template>

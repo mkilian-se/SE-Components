@@ -1,6 +1,66 @@
 {
   "components": [
     {
+      "name": "campaign-rsvp-summary",
+      "label": "Campaign RSVP Summary",
+      "summary": "RSVP counter for event campaigns: invited, accepted, declined, no response, response rate, links to RSVP sub-campaigns; plus auto-maintained count fields on Campaign",
+      "industry": [
+        "cross-industry",
+        "financial-services",
+        "events"
+      ],
+      "clouds": [
+        "Sales Cloud"
+      ],
+      "targets": [
+        "lightning__RecordPage:Campaign"
+      ],
+      "objects": [
+        "Campaign",
+        "CampaignMember"
+      ],
+      "lwc": [
+        "campaignRsvpSummary"
+      ],
+      "apex": [
+        "CampaignRsvpSummaryController",
+        "CampaignRsvpSummaryControllerTest",
+        "CampaignRsvpCounter",
+        "CampaignRsvpCounterTest",
+        "CampaignMemberRsvpCount (trigger)"
+      ],
+      "customMetadata": [
+        "Campaign.RSVP_Zusagen__c",
+        "Campaign.RSVP_Absagen__c",
+        "Campaign.RSVP_Offen__c",
+        "PermissionSet:Campaign_RSVP_Summary"
+      ],
+      "prerequisites": [
+        "Campaign member statuses: Eingeladen, Zugesagt, Abgesagt (optional: Geantwortet, Nicht versendet)"
+      ],
+      "keywords": [
+        "campaign",
+        "event",
+        "rsvp",
+        "attendance",
+        "invited",
+        "accepted",
+        "declined",
+        "no response",
+        "response rate",
+        "campaign members",
+        "counter",
+        "sub-campaign"
+      ],
+      "language": "de",
+      "apiVersion": "62.0",
+      "coverage": 100,
+      "origin": "SE demo build, Dec 2026",
+      "version": "1.0.0",
+      "updated": "2026-12-14",
+      "path": "components/campaign-rsvp-summary"
+    },
+    {
       "name": "investor-relationship-map",
       "label": "Investor Relationship Map",
       "summary": "Relationship map on Account/Contact: customer decision makers and team, advisers, introducer, last contact, activity history, owner conflict hint",
